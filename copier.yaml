@@ -1,0 +1,8 @@
+_subdirectory: template
+_min_copier_version: "9"
+_templates_suffix: ""
+_answers_file: .copier-answers.astro.yml
+
+project_name:
+  type: str
+  help: プロジェクト名
