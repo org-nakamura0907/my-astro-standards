@@ -3,8 +3,10 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.23.4"
+    "node": ">=22.23.4",
+    "pnpm": ">=12"
   },
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
