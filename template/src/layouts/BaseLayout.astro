@@ -1,12 +1,18 @@
 ---
 import '@/styles/global.css';
+import Seo from '@/shared/ui/Seo.astro';
+import ThemeScript from '@/shared/ui/ThemeScript.astro';
+import { SITE, type OgType } from '@/shared/config/site';
 
 interface Props {
   title: string;
   description?: string;
+  ogType?: OgType;
+  ogImage?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, ogType, ogImage } = Astro.props;
+const fullTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
 ---
 
 <!doctype html>
@@ -15,9 +21,11 @@ const { title, description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content={SITE.themeColor} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <title>{fullTitle}</title>
+    <Seo title={fullTitle} description={description} ogType={ogType} ogImage={ogImage} />
+    <ThemeScript />
   </head>
   <body>
     <slot />
