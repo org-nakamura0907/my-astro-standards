@@ -1,7 +1,13 @@
 import { defineConfig } from 'vitest/config';
+import { getViteConfig } from 'astro/config';
 
-export default defineConfig({
-  test: {
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
-  },
-});
+export default getViteConfig(
+  defineConfig({
+    test: {
+      environment: 'jsdom',
+      globals: true,
+      setupFiles: ['./vitest.setup.ts'],
+      include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    },
+  }),
+);
