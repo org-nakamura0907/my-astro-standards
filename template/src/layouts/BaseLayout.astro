@@ -28,6 +28,15 @@ const fullTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
     <ThemeScript />
   </head>
   <body>
-    <slot />
+    <a href="#main" class="skip-link">メインコンテンツへスキップ</a>
+    <header>
+      <slot name="header" />
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <slot name="footer" />
+    </footer>
   </body>
 </html>
