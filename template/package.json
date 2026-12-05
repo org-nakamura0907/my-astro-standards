@@ -15,7 +15,7 @@
     "astro": "astro",
     "fmt": "biome format --write .",
     "lint": "biome lint .",
-    "check": "biome check .",
+    "check": "astro sync && tsc --noEmit",
     "test": "vitest --passWithNoTests",
     "e2e": "playwright test",
     "knip": "knip",
@@ -29,7 +29,8 @@
     "astro": "^7.4.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
