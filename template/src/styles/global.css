@@ -21,6 +21,14 @@
   transform: translateY(0);
 }
 
+:where([data-theme='dark']) .pagefind-ui {
+  --pagefind-ui-primary: oklch(0.8 0.1 250);
+  --pagefind-ui-text: oklch(0.95 0 0);
+  --pagefind-ui-background: oklch(0.2 0 0);
+  --pagefind-ui-border: oklch(0.35 0 0);
+  --pagefind-ui-tag: oklch(0.3 0 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

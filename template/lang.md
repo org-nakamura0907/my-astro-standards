@@ -6,6 +6,7 @@
 - lint/fmt: Biome
 - ユニットテスト: Vitest（jsdom + testing-library）
 - E2E / a11y: Playwright + axe-core
+- 全文検索: Pagefind（`pnpm build` 後の `postbuild` で自動実行）
 
 ## ディレクトリ構成
 
