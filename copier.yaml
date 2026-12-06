@@ -2,7 +2,19 @@ _subdirectory: template
 _min_copier_version: "9"
 _templates_suffix: ""
 _answers_file: .copier-answers.astro.yml
+_exclude:
+  - "copier.yaml"
+  - "{% if deploy_target == 'none' %}.github/workflows/deploy.yml{% endif %}"
 
 project_name:
   type: str
   help: プロジェクト名
+
+deploy_target:
+  type: str
+  help: デプロイ先
+  choices:
+    GitHub Pages: github-pages
+    Cloudflare Pages: cloudflare-pages
+    なし: none
+  default: none
